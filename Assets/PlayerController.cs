@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     public Transform cameraTransform;
     public GameObject shadow;
     private GameObject tp;
+    private RaycastHit hit;
     
     public float speed = 6f;
     public float jumpForce = 7f;
@@ -51,9 +52,12 @@ public class PlayerController : MonoBehaviour
 
         movement.Normalize();
 
-        movement = new Vector3(movement.x * speed, rb.linearVelocity.y, movement.z * speed);
+        if (Physics.Raycast(transform.position, transform.forward, out hit, .5f))
+                movement = new Vector3(0, rb.linearVelocity.y, 0);
+            else
+                movement = new Vector3(movement.x * speed, rb.linearVelocity.y, movement.z * speed);
 
-        rb.linearVelocity = movement;
+            rb.linearVelocity = movement;
     }
 
     void Jump()
@@ -71,7 +75,6 @@ public class PlayerController : MonoBehaviour
         Vector3 destination = rb.position + forwards * blinkDistance + forwards * time * speed;
         
         Vector3 rayStart = destination + Vector3.up * 10f;
-        RaycastHit hit;
 
 
         if(Input.GetKeyDown(KeyCode.E))

@@ -6,7 +6,7 @@ public class GameManagers : MonoBehaviour
     public Transform player;
     public Rigidbody rb;
     private Vector3 checkpoint;
-    public GameManagers Instance;
+    public static GameManagers Instance;
 
     void Start()
     {

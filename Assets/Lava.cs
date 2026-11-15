@@ -13,7 +13,8 @@ public class Lava : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            FindFirstObjectByType<GameManagers>().PlayerDied();
+            Debug.Log("player died");
+            GameManagers.Instance.PlayerDied();
         }
     }
 }

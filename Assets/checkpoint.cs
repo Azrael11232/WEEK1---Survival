@@ -18,6 +18,9 @@ public class checkpoint : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if(other.CompareTag("Player"))
+        {
+            Debug.Log("player");
             GameManagers.Instance.Checkpoint();
+        }
     }
 }
