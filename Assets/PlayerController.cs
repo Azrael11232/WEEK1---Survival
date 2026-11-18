@@ -9,17 +9,14 @@ public class PlayerController : MonoBehaviour
     public GameObject shadow;
     private GameObject tp;
     private RaycastHit hit;
-    
+    public LayerMask player;
+
     public float speed = 6f;
     public float jumpForce = 7f;
     public float blinkDistance = 5f;
     public float time;
 
     public bool isGrounded = true;
-
-    void Start()
-    {
-    }
 
     void FixedUpdate()
     {
@@ -31,8 +28,6 @@ public class PlayerController : MonoBehaviour
         Jump();
         Blink();
     }
-
-    
 
     void Move()
     {
@@ -47,18 +42,19 @@ public class PlayerController : MonoBehaviour
 
         forward = forward.normalized;
         right = right.normalized;
-       
+
         Vector3 movement = forward * z + right * x;
 
         movement.Normalize();
 
-        if (Physics.Raycast(transform.position, transform.forward, out hit, .5f))
-                movement = new Vector3(0, rb.linearVelocity.y, 0);
-            else
-                movement = new Vector3(movement.x * speed, rb.linearVelocity.y, movement.z * speed);
+        if (Physics.SphereCast(transform.position, .5f, forward, out hit, .01f))
+            movement = new Vector3(0, -5f, 0);
+        else
+            movement = new Vector3(movement.x * speed, rb.linearVelocity.y, movement.z * speed);
 
-            rb.linearVelocity = movement;
+        rb.linearVelocity = movement;
     }
+
 
     void Jump()
     {
@@ -71,49 +67,56 @@ public class PlayerController : MonoBehaviour
 
     void Blink()
     {
+        float distance = blinkDistance + time * speed;
+        distance = Mathf.Clamp(distance, blinkDistance, 10f);
+
         Vector3 forwards = cameraTransform.forward;
-        Vector3 destination = rb.position + forwards * blinkDistance + forwards * time * speed;
-        
-        Vector3 rayStart = destination + Vector3.up * 10f;
+        Vector3 destination = rb.position + forwards * distance;
 
+        if (Physics.Raycast(rb.position + Vector3.up, forwards, out hit, distance, player))
+            destination = hit.point - forwards * 0.5f;
 
-        if(Input.GetKeyDown(KeyCode.E))
+        Vector3 rayStart = destination + Vector3.up * 5f;
+
+        if (Physics.Raycast(rayStart, Vector3.down, out hit, 20f,player))
         {
-            if (Physics.Raycast(rayStart, Vector3.forward, out hit, 5f))
-                return;
-            else
-                tp = Instantiate(shadow, destination, quaternion.Euler(0,0,0));
-        }
+            destination = hit.point;
+            destination.y += 0.5f;
 
-        if (Physics.Raycast(rayStart, Vector3.down, out hit, 50f))
-        {
-            destination = hit.point;  
-            destination.y += .5f;
-            
-            if(destination.y < 0)
-                if (Physics.Raycast(rayStart, Vector3.up, out hit, 100f))
-                    destination = hit.point + Vector3.up;
+            if (Input.GetKeyDown(KeyCode.E))
+                tp = Instantiate(shadow, destination, Quaternion.identity);
 
-            if(Input.GetKey(KeyCode.E))
+            if (Input.GetKey(KeyCode.E) && tp != null)
             {
                 time += Time.deltaTime;
-                time = Mathf.Clamp(time,0f,1f);
+                time = Mathf.Clamp(time, 0f, 1f);
+
                 tp.transform.position = destination;
             }
         }
-    
-        
-        if(Input.GetKeyUp(KeyCode.E))
+
+        if (Input.GetKeyUp(KeyCode.E))
         {
-            rb.transform.position = tp.transform.position;
-            Destroy(tp);
+            if (tp != null)
+            {
+                rb.position = tp.transform.position;
+                rb.linearVelocity = Vector3.zero;
+
+                Destroy(tp);
+                tp = null;
+            }
+
             time = 0;
         }
     }
 
 
-    void OnCollisionEnter(Collision collision)
+    void OnCollisionStay(Collision collision)
     {
         isGrounded = true;
+    }
+    void OnCollisionExit(Collision collision)
+    {
+        isGrounded = false;
     }
 }
