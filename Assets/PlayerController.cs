@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     public float jumpForce = 7f;
     public float blinkDistance = 5f;
     public float time;
+    public float max;
 
     public bool isGrounded = true;
 
@@ -68,7 +69,7 @@ public class PlayerController : MonoBehaviour
     void Blink()
     {
         float distance = blinkDistance + time * speed;
-        distance = Mathf.Clamp(distance, blinkDistance, 10f);
+        distance = Mathf.Clamp(distance, blinkDistance, max);
 
         Vector3 forwards = cameraTransform.forward;
         Vector3 destination = rb.position + forwards * distance;

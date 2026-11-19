@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class checkpoint : MonoBehaviour
 {
+    public int passes;
+    public GameObject lava;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,10 +19,15 @@ public class checkpoint : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("Player"))
+        if (passes == 0)
         {
-            Debug.Log("player");
-            GameManagers.Instance.Checkpoint();
+            if(other.CompareTag("Player"))
+            {
+                Debug.Log("Checkpoint");
+                passes += 1;
+                GameManagers.Instance.Checkpoint();
+                lava.GetComponent<Lava>().riseSpeed = 0.5f;
+            }
         }
     }
 }
