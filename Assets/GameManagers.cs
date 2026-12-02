@@ -16,12 +16,13 @@ public class GameManagers : MonoBehaviour
     {
         checkpoint = player.position;
         Instance = this;
+        check = lava.transform.position;
     }
     public void PlayerDied()
     {
         player.position = checkpoint;
-        lava.transform.position = check;
         rb.linearVelocity = Vector3.zero;
+        lava.transform.position = check;
     }
 
     public void Checkpoint()

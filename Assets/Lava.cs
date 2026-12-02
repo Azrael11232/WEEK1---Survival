@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Lava : MonoBehaviour
 {
-    public float riseSpeed = 0.5f;
+    public float riseSpeed;
 
     void Update()
     {
