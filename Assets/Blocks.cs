@@ -1,10 +1,10 @@
 using UnityEngine;
+using System.Collections;
 
 public class Blocks : MonoBehaviour
 {
     public GameObject block;
     public bool trigger; 
-    public bool moved = false;
     public bool breaks = false;
     
     public float speed;
@@ -13,9 +13,10 @@ public class Blocks : MonoBehaviour
     public float down;
     public float up;
    
-    public float times = 5;
-    public float countdown;
-
+    public float breaktime;
+    public float respawn;
+    public bool isbreaking = false;
+  
 
     void Start()
     {
@@ -27,8 +28,6 @@ public class Blocks : MonoBehaviour
     void Update()
     {
         move();
-        moveback();
-        timer();
     }
 
     void move()
@@ -43,25 +42,25 @@ public class Blocks : MonoBehaviour
             transform.position = Vector3.MoveTowards(transform.position,transform.position + Vector3.down * down, speed * Mathf.Sin(Time.time) * Time.deltaTime);
     }
 
-    void moveback()
+    IEnumerator breakblock()
     {
+        Debug.Log("breaking");
+        yield return new WaitForSeconds(breaktime);
+        block.SetActive(false);
         
-    }
+        Debug.Log("respawning");
+        yield return new WaitForSeconds(respawn);
+        block.SetActive(true);
 
-    void timer()
-    {
-        countdown -= Time.fixedDeltaTime;
+        isbreaking = false;
     }
-
-    void OnCollisionEnter(Collision collision)
+    
+    void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.CompareTag("Player") == true & breaks == true)
+        if (other.gameObject.CompareTag("Player") == true & breaks == true & isbreaking != true)
         {
-            countdown = times;
-            block.SetActive(false);
-
-            if (countdown <= 0)
-                block.SetActive(true);
+           StartCoroutine(breakblock());
+           isbreaking = true;
         }
     }
 }
