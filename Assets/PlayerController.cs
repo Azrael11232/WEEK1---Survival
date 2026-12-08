@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -10,12 +11,14 @@ public class PlayerController : MonoBehaviour
     private GameObject tp;
     private RaycastHit hit;
     public LayerMask player;
+    public Vector3 movement;
 
     public float speed = 6f;
     public float jumpForce = 7f;
     public float blinkDistance = 5f;
     public float time;
     public float max;
+    public float stop;
 
     public bool isGrounded = true;
 
@@ -44,12 +47,13 @@ public class PlayerController : MonoBehaviour
         forward = forward.normalized;
         right = right.normalized;
 
-        Vector3 movement = forward * z + right * x;
+        movement = forward * z + right * x;
 
         movement.Normalize();
 
-        if (Physics.SphereCast(transform.position, .5f, forward, out hit, .01f))
-            movement = new Vector3(0, -5f, 0);
+        if (Physics.SphereCast(transform.position, .5f, forward, out hit, stop))
+            movement.y = -0.5f;
+
         else
             movement = new Vector3(movement.x * speed, rb.linearVelocity.y, movement.z * speed);
 
@@ -59,10 +63,9 @@ public class PlayerController : MonoBehaviour
 
     void Jump()
     {
-        if (Input.GetKey(KeyCode.Space) && isGrounded)
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Force);
-            isGrounded = false;
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
         }
     }
 
@@ -79,7 +82,7 @@ public class PlayerController : MonoBehaviour
 
         Vector3 rayStart = destination + Vector3.up * 5f;
 
-        if (Physics.Raycast(rayStart, Vector3.down, out hit, 20f,player))
+        if (Physics.Raycast(rayStart, Vector3.down, out hit, 15f,player))
         {
             destination = hit.point;
             destination.y += 0.5f;
@@ -105,6 +108,7 @@ public class PlayerController : MonoBehaviour
 
                 Destroy(tp);
                 tp = null;
+                isGrounded = true;
             }
 
             time = 0;
@@ -112,12 +116,19 @@ public class PlayerController : MonoBehaviour
     }
 
 
-    void OnCollisionStay(Collision collision)
+    void OnCollisionEnter(Collision collision)
     {
         isGrounded = true;
     }
     void OnCollisionExit(Collision collision)
     {
         isGrounded = false;
+    }
+
+    IEnumerator wait(float time)
+    {
+        yield return new WaitForSeconds(time);
+        isGrounded = true;
+        
     }
 }

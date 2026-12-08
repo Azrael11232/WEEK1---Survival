@@ -9,8 +9,7 @@ public class Blocks : MonoBehaviour
     
     public float speed;
     public float left;
-    public float right;
-    public float down;
+    public float forward;
     public float up;
    
     public float breaktime;
@@ -34,12 +33,10 @@ public class Blocks : MonoBehaviour
     {
         if (left != 0)
             transform.position = Vector3.MoveTowards(transform.position,transform.position + Vector3.left * left * Mathf.Sin(Time.time), speed * Time.deltaTime);
-        if (right != 0)
-            transform.position = Vector3.MoveTowards(transform.position,transform.position + Vector3.right * right  * Mathf.Sin(Time.time), speed * Time.deltaTime);
+        if (forward != 0)
+            transform.position = Vector3.MoveTowards(transform.position,transform.position + Vector3.forward * forward  * Mathf.Sin(Time.time), speed * Time.deltaTime);
         if (up != 0)
             transform.position = Vector3.MoveTowards(transform.position,transform.position + Vector3.up * up, speed * Mathf.Sin(Time.time)* Time.deltaTime);
-        if (down != 0)
-            transform.position = Vector3.MoveTowards(transform.position,transform.position + Vector3.down * down, speed * Mathf.Sin(Time.time) * Time.deltaTime);
     }
 
     IEnumerator breakblock()
