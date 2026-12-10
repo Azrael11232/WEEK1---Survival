@@ -71,25 +71,30 @@ public class PlayerController : MonoBehaviour
 
     void Blink()
     {
+        //declares and clamps the teleport distance
         float distance = blinkDistance + time * speed;
         distance = Mathf.Clamp(distance, blinkDistance, max);
 
         Vector3 forwards = cameraTransform.forward;
         Vector3 destination = rb.position + forwards * distance;
 
+        //ignoring player itself return what raycast hits
         if (Physics.Raycast(rb.position + Vector3.up, forwards, out hit, distance, player))
             destination = hit.point - forwards * 0.5f;
 
         Vector3 rayStart = destination + Vector3.up * 5f;
 
+        //sets where the player will teleport to and checks if its valid
         if (Physics.Raycast(rayStart, Vector3.down, out hit, 15f,player))
         {
             destination = hit.point;
             destination.y += 0.5f;
 
+            //On E make shadow a preview of where you will teleport to
             if (Input.GetKeyDown(KeyCode.E))
                 tp = Instantiate(shadow, destination, Quaternion.identity);
-
+               
+            //hold e to increase distance
             if (Input.GetKey(KeyCode.E) && tp != null)
             {
                 time += Time.deltaTime;
@@ -97,6 +102,17 @@ public class PlayerController : MonoBehaviour
 
                 tp.transform.position = destination;
             }
+        }
+        
+        if (hit == null && Input.GetKeyDown(KeyCode.E))
+        {
+            Instantiate(shadow, rb.position + forwards * 5f,  Quaternion.identity);
+            shadow.GetComponent<Renderer>().material.color =Color.red;
+        }
+            
+        if (hit == null && Input.GetKeyUp(KeyCode.E))
+        {
+            Destroy(tp);
         }
 
         if (Input.GetKeyUp(KeyCode.E))
