@@ -30,9 +30,4 @@ public class GameManagers : MonoBehaviour
         checkpoint = player.position;
         check = lava.transform.position;
     }
-
-    public void Loadscene()
-    {
-        SceneManager.LoadScene("Win");
-    }
 }
