@@ -13,6 +13,9 @@ public class CameraController : MonoBehaviour
 
     void Update()
     {
+        if(Time.timeScale == 0)
+            return;
+
         rotationY += Input.GetAxis("Mouse X") * sensitivity;
         rotationX -= Input.GetAxis("Mouse Y") * sensitivity;
     }

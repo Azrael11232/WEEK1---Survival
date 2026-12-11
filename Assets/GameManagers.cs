@@ -10,6 +10,8 @@ public class GameManagers : MonoBehaviour
     public GameObject lava;
 
     public static GameManagers Instance;
+    public GameObject panel;
+    public bool paused = false;
 
 
     void Start()
@@ -17,6 +19,14 @@ public class GameManagers : MonoBehaviour
         checkpoint = player.position;
         Instance = this;
         check = lava.transform.position;
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            pause();
+        }
     }
     public void PlayerDied()
     {
@@ -34,6 +44,13 @@ public class GameManagers : MonoBehaviour
     public void LoadScene(int sceneIndex)
     {
         SceneManager.LoadScene(sceneIndex);
+    }
+
+    public void pause()
+    {
+        paused = !paused;
+        panel.SetActive(paused);
+        Time.timeScale = paused ? 0 : 1;
     }
 
 }
