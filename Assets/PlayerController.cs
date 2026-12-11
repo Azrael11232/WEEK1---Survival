@@ -5,26 +5,22 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    private Rigidbody rb;
+    public Rigidbody rb;
     public Transform cameraTransform;
     public GameObject shadow;
     private GameObject tp;
     private RaycastHit hit;
     public LayerMask player;
     public Vector3 movement;
-    public float speed = 12f;
-    public float jumpForce = 1.2f;
-    public float blinkDistance = 10f;
+
+    public float speed = 6f;
+    public float jumpForce = 7f;
+    public float blinkDistance = 5f;
     public float time;
     public float max;
     public float stop;
-    public bool isGrounded = true;
-    
 
-    void Start()
-    {
-        rb = GetComponent<Rigidbody>();
-    }
+    public bool isGrounded = true;
 
     void FixedUpdate()
     {
@@ -81,17 +77,13 @@ public class PlayerController : MonoBehaviour
         Vector3 forwards = cameraTransform.forward;
         Vector3 destination = rb.position + forwards * distance;
 
-        //draws a raycast from the player to the destination to check if there is an obstacle in the way
-        if (Physics.Raycast(rb.position + Vector3.down, forwards, out hit, distance, player))
-        {
-            Debug.DrawLine(rb.position, hit.point, Color.red);
+        if (Physics.Raycast(rb.position + Vector3.up, forwards, out hit, distance, player))
             destination = hit.point - forwards * 0.5f;
-        }
 
-        //draws a raycast from the destination to the ground to check if there is a surface to land on
-        if (Physics.Raycast(destination, Vector3.down, out hit, distance * 1.5f, player))
+        Vector3 rayStart = destination + Vector3.up * 5f;
+
+        if (Physics.Raycast(rayStart, Vector3.down, out hit, 15f,player))
         {
-            Debug.DrawLine(destination, hit.point, Color.red);
             destination = hit.point;
             destination.y += 0.5f;
 
@@ -131,5 +123,12 @@ public class PlayerController : MonoBehaviour
     void OnCollisionExit(Collision collision)
     {
         isGrounded = false;
+    }
+
+    IEnumerator wait(float time)
+    {
+        yield return new WaitForSeconds(time);
+        isGrounded = true;
+        
     }
 }
