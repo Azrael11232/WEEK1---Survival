@@ -8,7 +8,7 @@ public class checkpoint : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+    
     }
 
     // Update is called once per frame
@@ -19,15 +19,24 @@ public class checkpoint : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (gameObject.name == "Win")
+        {
+            if (other.CompareTag("Player"))
+            {
+                GameManagers.Instance.LoadScene(2);
+            }
+        }
+
         if (passes == 0)
         {
             if(other.CompareTag("Player"))
             {
-                Debug.Log("Checkpoint");
                 passes += 1;
                 GameManagers.Instance.Checkpoint();
                 lava.GetComponent<Lava>().riseSpeed = 0.5f;
             }
         }
+
+        
     }
 }

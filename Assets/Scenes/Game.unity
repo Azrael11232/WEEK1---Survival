@@ -1056,7 +1056,7 @@ GameObject:
   - component: {fileID: 329855788}
   - component: {fileID: 329855787}
   m_Layer: 0
-  m_Name: Text (TMP)
+  m_Name: Win
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4021,7 +4021,7 @@ GameObject:
   - component: {fileID: 1379346605}
   - component: {fileID: 1379346604}
   m_Layer: 0
-  m_Name: Checkpoint (3)
+  m_Name: Win
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6419,7 +6419,7 @@ GameObject:
   - component: {fileID: 1793882632}
   - component: {fileID: 1793882631}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Win
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
