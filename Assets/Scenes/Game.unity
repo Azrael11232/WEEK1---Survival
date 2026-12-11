@@ -1368,7 +1368,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 404087851}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.31858268, y: 0.39079776, z: -0.14637011, w: -0.8510923}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -13.479737, y: 104.141594, z: 12.239563}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1388,7 +1388,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d78b7a78c1e14ee4b7216344d7c3300, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  rb: {fileID: 404087857}
   cameraTransform: {fileID: 1548176180}
   shadow: {fileID: 7723949263881979093, guid: 5c3de4cdc2ccd495bbe697cfa25be0b9, type: 3}
   player:
@@ -2171,7 +2170,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3868050475449045495, guid: 8f144f05a7b7aaf42be3af5ae8fba8ab, type: 3}
       propertyPath: trigger
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3868050475449045495, guid: 8f144f05a7b7aaf42be3af5ae8fba8ab, type: 3}
       propertyPath: breaktime
@@ -2277,7 +2276,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3868050475449045495, guid: 8f144f05a7b7aaf42be3af5ae8fba8ab, type: 3}
       propertyPath: trigger
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3868050475449045495, guid: 8f144f05a7b7aaf42be3af5ae8fba8ab, type: 3}
       propertyPath: breaktime
@@ -3320,7 +3319,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3868050475449045495, guid: 8f144f05a7b7aaf42be3af5ae8fba8ab, type: 3}
       propertyPath: trigger
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3868050475449045495, guid: 8f144f05a7b7aaf42be3af5ae8fba8ab, type: 3}
       propertyPath: breaktime
