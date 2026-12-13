@@ -41,8 +41,21 @@ public class Blocks : MonoBehaviour
 
     IEnumerator breakblock()
     {
+        Renderer rend = block.GetComponent<Renderer>();
+        Color originalColor = rend.material.color;
+
+        float timer = 0f;
+
         Debug.Log("breaking");
-        yield return new WaitForSeconds(breaktime);
+        while (timer < breaktime) // flases the block red for the duration of breaktime
+        {
+            rend.material.color = Color.red;
+            yield return new WaitForSeconds(0.2f);
+            rend.material.color = originalColor;
+            yield return new WaitForSeconds(0.2f);
+
+            timer += 0.4f;
+        }
         block.SetActive(false);
         
         Debug.Log("respawning");

@@ -1,4 +1,4 @@
-using UnityEditor.AdaptivePerformance.Editor;
+
 using UnityEngine;
 
 public class checkpoint : MonoBehaviour

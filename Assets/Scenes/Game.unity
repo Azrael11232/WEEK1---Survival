@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 14860668}
   - component: {fileID: 14860670}
   - component: {fileID: 14860669}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -518,7 +518,7 @@ GameObject:
   - component: {fileID: 67159288}
   - component: {fileID: 67159291}
   - component: {fileID: 67159290}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Pole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -608,7 +608,7 @@ GameObject:
   - component: {fileID: 85293019}
   - component: {fileID: 85293021}
   - component: {fileID: 85293020}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Sign (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -756,7 +756,7 @@ GameObject:
   - component: {fileID: 123582169}
   - component: {fileID: 123582168}
   - component: {fileID: 123582167}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -771,13 +771,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 123582165}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 20, y: 2, z: 2}
+  m_LocalRotation: {x: -0, y: -0.20590732, z: -0, w: 0.97857153}
+  m_LocalPosition: {x: 113.8, y: 0, z: 2.33}
+  m_LocalScale: {x: 100, y: 20, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1409038696}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -23.765, z: 0}
 --- !u!114 &123582167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -975,7 +975,7 @@ GameObject:
   - component: {fileID: 148487572}
   - component: {fileID: 148487574}
   - component: {fileID: 148487573}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Pole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1072,7 +1072,7 @@ GameObject:
   - component: {fileID: 324294199}
   - component: {fileID: 324294198}
   - component: {fileID: 324294197}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1578,8 +1578,8 @@ GameObject:
   - component: {fileID: 404087855}
   - component: {fileID: 404087854}
   - component: {fileID: 404087853}
-  - component: {fileID: 404087857}
   - component: {fileID: 404087858}
+  - component: {fileID: 404087857}
   - component: {fileID: 404087856}
   m_Layer: 3
   m_Name: Player
@@ -1644,7 +1644,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 404087851}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!4 &404087855
 Transform:
   m_ObjectHideFlags: 0
@@ -1653,14 +1653,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 404087851}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.6, y: 100.63, z: 12.239563}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -206.99, y: 4.57, z: -207.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1548176180}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &404087856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1677,7 +1677,7 @@ MonoBehaviour:
   shadow: {fileID: 7723949263881979093, guid: 5c3de4cdc2ccd495bbe697cfa25be0b9, type: 3}
   player:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 51
   movement: {x: 0, y: 0, z: 0}
   speed: 12
   jumpForce: 1.2
@@ -1686,6 +1686,7 @@ MonoBehaviour:
   max: 15
   stop: 0.17
   isGrounded: 1
+  destination: {x: 0, y: 0, z: 0}
 --- !u!54 &404087857
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1713,8 +1714,8 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 1
---- !u!65 &404087858
-BoxCollider:
+--- !u!136 &404087858
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1731,8 +1732,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  serializedVersion: 2
+  m_Radius: 0.5000001
+  m_Height: 2
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &447237654
 PrefabInstance:
@@ -2082,7 +2085,7 @@ GameObject:
   - component: {fileID: 607603578}
   - component: {fileID: 607603580}
   - component: {fileID: 607603579}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2708,7 +2711,7 @@ GameObject:
   - component: {fileID: 786377675}
   - component: {fileID: 786377677}
   - component: {fileID: 786377676}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Pole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2965,7 +2968,7 @@ GameObject:
   - component: {fileID: 826949602}
   - component: {fileID: 826949604}
   - component: {fileID: 826949603}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Pole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3207,7 +3210,7 @@ GameObject:
   - component: {fileID: 897580733}
   - component: {fileID: 897580732}
   - component: {fileID: 897580731}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Checkpoint (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3223,7 +3226,7 @@ Transform:
   m_GameObject: {fileID: 897580729}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.0133654885, z: -0, w: 0.9999107}
-  m_LocalPosition: {x: 294.46, y: 32.14, z: 345.66}
+  m_LocalPosition: {x: 311.25, y: 41.93, z: 346.11}
   m_LocalScale: {x: 0.20000002, y: 1.5, z: 2.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3474,7 +3477,7 @@ GameObject:
   - component: {fileID: 906706410}
   - component: {fileID: 906706412}
   - component: {fileID: 906706411}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Pole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3611,7 +3614,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 965722857}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Signs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3658,7 +3661,7 @@ GameObject:
   - component: {fileID: 999677494}
   - component: {fileID: 999677493}
   - component: {fileID: 999677492}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Sign(4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3674,7 +3677,7 @@ Transform:
   m_GameObject: {fileID: 999677490}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.81703174, z: -0, w: 0.5765928}
-  m_LocalPosition: {x: 146.45, y: 11.7, z: 243.27}
+  m_LocalPosition: {x: 147.91, y: 11.7, z: 243.79}
   m_LocalScale: {x: 0.20000002, y: 1.5, z: 2.4999998}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3778,7 +3781,7 @@ GameObject:
   - component: {fileID: 1084161888}
   - component: {fileID: 1084161887}
   - component: {fileID: 1084161886}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Checkpoint (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4007,7 +4010,7 @@ GameObject:
   - component: {fileID: 1215857872}
   - component: {fileID: 1215857874}
   - component: {fileID: 1215857873}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4192,7 +4195,7 @@ GameObject:
   - component: {fileID: 1218898953}
   - component: {fileID: 1218898955}
   - component: {fileID: 1218898954}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4238,9 +4241,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'check point
-
-    (hit me)'
+  m_text: check point
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4377,7 +4378,7 @@ GameObject:
   - component: {fileID: 1238715890}
   - component: {fileID: 1238715889}
   - component: {fileID: 1238715888}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4859,7 +4860,7 @@ GameObject:
   - component: {fileID: 1409038696}
   - component: {fileID: 1409038698}
   - component: {fileID: 1409038697}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Checkpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4875,7 +4876,7 @@ Transform:
   m_GameObject: {fileID: 1409038695}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.563597, z: -0, w: 0.82604986}
-  m_LocalPosition: {x: 151.2, y: 11.7, z: 242.3}
+  m_LocalPosition: {x: 153.03, y: 11.7, z: 246.96}
   m_LocalScale: {x: 0.20000003, y: 1.5, z: 2.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4952,7 +4953,7 @@ GameObject:
   - component: {fileID: 1414600555}
   - component: {fileID: 1414600557}
   - component: {fileID: 1414600556}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5133,7 +5134,7 @@ GameObject:
   - component: {fileID: 1473946521}
   - component: {fileID: 1473946523}
   - component: {fileID: 1473946522}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Pole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5230,7 +5231,7 @@ GameObject:
   - component: {fileID: 1519541352}
   - component: {fileID: 1519541351}
   - component: {fileID: 1519541350}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Lava
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5495,7 +5496,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   player: {fileID: 404087855}
   distance: 10
-  height: 2.5
+  height: 3
   sensitivity: 7
 --- !u!1 &1557738864
 GameObject:
@@ -5880,7 +5881,7 @@ GameObject:
   - component: {fileID: 1629977274}
   - component: {fileID: 1629977276}
   - component: {fileID: 1629977275}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6266,7 +6267,7 @@ GameObject:
   - component: {fileID: 1686336932}
   - component: {fileID: 1686336931}
   - component: {fileID: 1686336930}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Sign
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6573,7 +6574,7 @@ GameObject:
   - component: {fileID: 1738455226}
   - component: {fileID: 1738455228}
   - component: {fileID: 1738455227}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6921,7 +6922,7 @@ GameObject:
   - component: {fileID: 1748517740}
   - component: {fileID: 1748517739}
   - component: {fileID: 1748517738}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Sign (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7018,7 +7019,7 @@ GameObject:
   - component: {fileID: 1774597773}
   - component: {fileID: 1774597775}
   - component: {fileID: 1774597774}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7298,7 +7299,7 @@ GameObject:
   - component: {fileID: 1784472908}
   - component: {fileID: 1784472910}
   - component: {fileID: 1784472909}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Sign (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7849,7 +7850,7 @@ GameObject:
   - component: {fileID: 2003362487}
   - component: {fileID: 2003362489}
   - component: {fileID: 2003362488}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Pole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7939,7 +7940,7 @@ GameObject:
   - component: {fileID: 2050400298}
   - component: {fileID: 2050400301}
   - component: {fileID: 2050400300}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Pole
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -21,6 +21,8 @@ public class PlayerController : MonoBehaviour
     public float stop;
 
     public bool isGrounded = true;
+
+    public Vector3 destination;
     
 
     void Start()
@@ -79,20 +81,17 @@ public class PlayerController : MonoBehaviour
     {
         float distance = blinkDistance + time * speed;
         distance = Mathf.Clamp(distance, blinkDistance, max);
-
         Vector3 forwards = cameraTransform.forward;
-        Vector3 destination = rb.position + forwards * distance;
+        destination = rb.position + forwards * distance;
 
         //draws a raycast from the player to the destination to check if there is an obstacle in the way
-        if (Physics.Raycast(rb.position + Vector3.down, forwards, out hit, distance, player))
+        if (Physics.Raycast(rb.position + Vector3.up, forwards, out hit, distance, player))
         {
             Debug.DrawLine(rb.position, hit.point, Color.red);
-            destination = hit.point - forwards * 0.5f;
+            destination = hit.point + forwards * 1.5f;
         }
-
         //draws a raycast from the destination to the ground to check if there is a surface to land on
-        if (Physics.Raycast(destination, Vector3.down, out hit, distance * 1.5f, player))
-
+        if ( Physics.Raycast(destination + Vector3.up * 10f, Vector3.down, out hit, distance * 5f, player))
         {
             Debug.DrawLine(destination, hit.point, Color.red);
             destination = hit.point;
@@ -105,7 +104,6 @@ public class PlayerController : MonoBehaviour
             {
                 time += Time.deltaTime;
                 time = Mathf.Clamp(time, 0f, 1f);
-
                 tp.transform.position = destination;
             }
         }
