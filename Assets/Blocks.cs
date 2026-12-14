@@ -32,11 +32,11 @@ public class Blocks : MonoBehaviour
     void move()
     {
         if (left != 0)
-            transform.position = Vector3.MoveTowards(transform.position,transform.position + Vector3.left * left * Mathf.Sin(Time.time), speed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, transform.position + Vector3.left * left * Mathf.Sin(Time.time) * Time.deltaTime, speed * Time.deltaTime);
         if (forward != 0)
-            transform.position = Vector3.MoveTowards(transform.position,transform.position + Vector3.forward * forward  * Mathf.Sin(Time.time), speed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, transform.position + Vector3.forward * forward  * Mathf.Sin(Time.time) * Time.deltaTime, speed * Time.deltaTime);
         if (up != 0)
-            transform.position = Vector3.MoveTowards(transform.position,transform.position + Vector3.up * up, speed * Mathf.Sin(Time.time)* Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, transform.position + Vector3.up * up  * Mathf.Sin(Time.time) * Time.deltaTime, speed * Time.deltaTime);
     }
 
     IEnumerator breakblock()
